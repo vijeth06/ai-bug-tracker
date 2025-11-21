@@ -393,6 +393,9 @@ ai-bug-tracker/
 │   ├── services/
 │   │   └── aiService.js         # Groq AI integration
 │   ├── utils/
+│   │   ├── errorExtraction.js   # Error extraction logic
+│   │   ├── errorPatterns.js     # Error pattern definitions
+│   │   ├── fileTypeDetector.js  # File type detection
 │   │   ├── hashing.js           # SHA-256 hashing
 │   │   ├── redaction.js         # Data redaction
 │   │   └── similarity.js        # Text similarity
@@ -426,11 +429,11 @@ ai-bug-tracker/
 
 ### Sample Log Files
 
-The project includes sample log files in the \`sample-logs/\` directory for testing:
+The project includes sample log files in the `sample-logs/` directory for testing:
 
 1. **error-nullpointer.log** - NullPointerException
 2. **error-database.log** - Database connection error
-3. **error-api.log** - API timeout error
+3. **error-api.json** - API timeout error
 
 ### Manual Testing Steps
 

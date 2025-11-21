@@ -1,11 +1,18 @@
-# node_modules
+# Dependencies
 node_modules/
 */node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
 
 # Environment variables
 .env
+.env.*
+!.env.example
 .env.local
-.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
 
 # Logs
 logs/
@@ -13,29 +20,66 @@ logs/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
 # Build outputs
 dist/
 build/
 */dist/
 */build/
+.next/
+out/
+.nuxt/
+.cache/
 
-# IDE
+# IDE & Editors
 .vscode/
 .idea/
+*.sublime-workspace
+*.sublime-project
 *.swp
 *.swo
+*.swn
 *~
+.project
+.classpath
+.settings/
 
-# OS
+# OS Files
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
 desktop.ini
 
-# Uploads
-backend/uploads/
+# Uploads & User Generated Content
+backend/uploads/*
+!backend/uploads/.gitkeep
+uploads/
+
+# Test Coverage
+coverage/
+*.lcov
+.nyc_output/
 
 # Temporary files
 *.tmp
 *.temp
+*.bak
+*.swp
 .cache/
+
+# Database
+*.sqlite
+*.sqlite3
+*.db
+
+# Misc
+.git/
+.eslintcache
+.npm/
+.yarn/
