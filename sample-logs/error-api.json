@@ -1,0 +1,83 @@
+{
+  "timestamp": "2024-11-20T16:45:23.789Z",
+  "level": "ERROR",
+  "service": "OrderProcessingAPI",
+  "version": "3.2.1",
+  "host": "api-gateway-02.cloud.example.com",
+  "environment": "production",
+  "error": {
+    "type": "RequestTimeoutError",
+    "message": "Request to external API timed out after 30000ms",
+    "code": "ERR_TIMEOUT",
+    "statusCode": 504
+  },
+  "request": {
+    "method": "POST",
+    "url": "https://payment-gateway.external-provider.com/v2/process-payment",
+    "headers": {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c",
+      "X-API-Key": "api_key_prod_9876543210abcdef",
+      "User-Agent": "OrderProcessingAPI/3.2.1"
+    },
+    "body": {
+      "order_id": "ORD-2024-11-20-4567",
+      "customer_email": "buyer@shopping.com",
+      "amount": 149.99,
+      "currency": "USD",
+      "card_number": "4111111111111111",
+      "cvv": "123"
+    },
+    "timeout": 30000,
+    "retries": 3
+  },
+  "response": {
+    "status": null,
+    "data": null,
+    "duration_ms": 30042
+  },
+  "user": {
+    "id": "usr_a1b2c3d4e5f6",
+    "email": "customer.support@example.com",
+    "ip_address": "45.67.89.123",
+    "session_id": "sess_xyz789abc456def"
+  },
+  "server": {
+    "hostname": "api-gateway-02",
+    "ip": "10.20.30.40",
+    "region": "us-east-1",
+    "instance_id": "i-0a1b2c3d4e5f6g7h8"
+  },
+  "context": {
+    "transaction_id": "txn_20241120164523789",
+    "correlation_id": "corr_a9b8c7d6e5f4a3b2c1",
+    "trace_id": "trace_1234567890abcdef",
+    "order_total": 149.99,
+    "payment_method": "credit_card"
+  },
+  "file_paths": {
+    "config": "C:\\ProgramData\\OrderAPI\\config\\production.json",
+    "logs": "C:\\Logs\\OrderAPI\\2024\\11\\20\\api.log",
+    "temp": "/tmp/order-processing/cache"
+  },
+  "database": {
+    "connection_string": "postgresql://db_admin:SecureP@ss2024@database.internal:5432/orders",
+    "query_duration_ms": 234,
+    "affected_rows": 0
+  },
+  "stack_trace": [
+    "RequestTimeoutError: Request to external API timed out after 30000ms",
+    "    at PaymentGateway.processPayment (/app/services/PaymentGateway.js:156)",
+    "    at OrderController.createOrder (/app/controllers/OrderController.js:89)",
+    "    at /app/routes/orders.js:45",
+    "    at Layer.handle [as handle_request] (/app/node_modules/express/lib/router/layer.js:95)"
+  ],
+  "additional_info": {
+    "previous_attempt_time": "2024-11-20T16:44:53.123Z",
+    "gateway_status": "degraded",
+    "fallback_enabled": true,
+    "admin_notified": true,
+    "incident_id": "INC-20241120-001",
+    "support_email": "devops@example.com"
+  }
+}
